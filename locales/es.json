@@ -1,0 +1,31 @@
+# Copy the English locale to Spanish
+{
+  "title": "Explorador",
+  "header": {
+    "title": "Explorador",
+    "description": "Explorador de datos"
+  },
+  "sidebar": {
+    "title": "Menú",
+    "items": [
+      {
+        "title": "Inicio",
+        "icon": "home",
+        "url": "/"
+      },
+      {
+        "title": "Datos",
+        "icon": "database",
+        "url": "/data"
+      },
+      {
+        "title": "Configuración",
+        "icon": "cog",
+        "url": "/settings"
+      }
+    ]
+  },
+  "footer": {
+    "text": "Copyright 2023"
+  }
+}
