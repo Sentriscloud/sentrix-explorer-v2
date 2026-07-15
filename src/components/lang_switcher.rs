@@ -1,4 +1,4 @@
-//! 3-way language toggle. Click cycles En → Id → Zh → En; selection
+//! 4-way language toggle. Click cycles En → Es → Id → Zh → En; selection
 //! persists to localStorage via `i18n::persist_lang`.
 
 use leptos::prelude::*;
@@ -12,7 +12,8 @@ pub fn LanguageSwitcher() -> impl IntoView {
     let cycle = move |_| {
         lang.update(|l| {
             *l = match *l {
-                Lang::En => Lang::Id,
+                Lang::En => Lang::Es,
+                Lang::Es => Lang::Id,
                 Lang::Id => Lang::Zh,
                 Lang::Zh => Lang::En,
             };

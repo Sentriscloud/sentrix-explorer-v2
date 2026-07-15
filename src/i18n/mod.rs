@@ -1,13 +1,13 @@
-//! i18n — three-locale string lookup.
+//! i18n — four-locale string lookup.
 //!
 //! ## Layout
 //!
-//! - `locales/{en,id,zh}.json` — translation tables, hand-edited.
+//! - `locales/{en,es,id,zh}.json` — translation tables, hand-edited.
 //! - `Lang` enum — exhaustive list of supported locales.
 //! - `t(lang, key)` — lookup with key-as-fallback for missing keys.
 //! - `provide_lang_signal()` — reads `localStorage["sentrix-lang"]`,
 //!   provides an `RwSignal<Lang>` via context.
-//! - `LanguageSwitcher` (in `components::lang_switcher`) — three-way
+//! - `LanguageSwitcher` (in `components::lang_switcher`) — four-way
 //!   button that cycles + persists.
 //!
 //! ## Why JSON parsed at runtime
@@ -29,16 +29,18 @@ use leptos::prelude::*;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Lang {
     En,
+    Es,
     Id,
     Zh,
 }
 
 impl Lang {
-    pub const ALL: [Lang; 3] = [Lang::En, Lang::Id, Lang::Zh];
+    pub const ALL: [Lang; 4] = [Lang::En, Lang::Es, Lang::Id, Lang::Zh];
 
     pub fn code(self) -> &'static str {
         match self {
             Self::En => "en",
+            Self::Es => "es",
             Self::Id => "id",
             Self::Zh => "zh",
         }
@@ -47,6 +49,7 @@ impl Lang {
     pub fn label(self) -> &'static str {
         match self {
             Self::En => "EN",
+            Self::Es => "ES",
             Self::Id => "ID",
             Self::Zh => "中",
         }
@@ -55,6 +58,7 @@ impl Lang {
     pub fn full_label(self) -> &'static str {
         match self {
             Self::En => "English",
+            Self::Es => "Español",
             Self::Id => "Bahasa Indonesia",
             Self::Zh => "中文",
         }
@@ -62,6 +66,7 @@ impl Lang {
 
     pub fn from_code(s: &str) -> Self {
         match s {
+            "es" => Self::Es,
             "id" => Self::Id,
             "zh" => Self::Zh,
             _ => Self::En,
@@ -71,6 +76,7 @@ impl Lang {
     fn raw(self) -> &'static str {
         match self {
             Self::En => include_str!("../../locales/en.json"),
+            Self::Es => include_str!("../../locales/es.json"),
             Self::Id => include_str!("../../locales/id.json"),
             Self::Zh => include_str!("../../locales/zh.json"),
         }
@@ -78,12 +84,14 @@ impl Lang {
 }
 
 static EN_MAP: OnceLock<HashMap<String, String>> = OnceLock::new();
+static ES_MAP: OnceLock<HashMap<String, String>> = OnceLock::new();
 static ID_MAP: OnceLock<HashMap<String, String>> = OnceLock::new();
 static ZH_MAP: OnceLock<HashMap<String, String>> = OnceLock::new();
 
 fn map_for(lang: Lang) -> &'static HashMap<String, String> {
     let cell = match lang {
         Lang::En => &EN_MAP,
+        Lang::Es => &ES_MAP,
         Lang::Id => &ID_MAP,
         Lang::Zh => &ZH_MAP,
     };
